@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>實驗室證物管理系統 — 畫面示意</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-tc@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-tc@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-tc@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
+<style>
+:root{
+  --bg:#f3f5f7; --panel:#fff; --line:#dde2e8; --line2:#eef1f4;
+  --ink:#1b2430; --ink2:#4a5666; --ink3:#7d8896;
+  --nav:#15202e; --nav2:#1e2c3d; --navink:#b8c4d2;
+  --acc:#1f6f8b; --acc2:#e3f0f4;
+  --ok:#2e7d4f; --okbg:#e3f3e9; --warn:#b26a00; --warnbg:#fdf0db; --bad:#b3261e; --badbg:#fbe4e2; --info:#3b5bab; --infobg:#e6ecfa;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:13px;color:var(--ink);background:var(--bg);display:flex;min-width:1280px}
+.mono{font-family:var(--mono);font-size:12px}
+/* sidebar */
+aside{width:228px;background:var(--nav);color:var(--navink);flex:none;display:flex;flex-direction:column;min-height:100vh;align-self:stretch}
+.brand{padding:18px 18px 14px;border-bottom:1px solid #253549}
+.brand b{display:block;color:#fff;font-size:15px;letter-spacing:.5px}
+.brand span{font-size:11px;color:#8193a8}
+nav{padding:10px 0;overflow:auto;flex:1}
+nav .grp{font-size:11px;color:#6d8096;padding:12px 18px 4px;letter-spacing:1px}
+nav a{display:flex;align-items:center;gap:10px;padding:8px 18px;color:var(--navink);text-decoration:none;border-left:3px solid transparent}
+nav a:hover{background:var(--nav2);color:#fff}
+nav a.on{background:var(--nav2);color:#fff;border-left-color:#4fb3d1}
+nav a i{width:16px;height:16px;flex:none;opacity:.85}
+.user{padding:12px 18px;border-top:1px solid #253549;font-size:12px}
+.user b{color:#fff;font-weight:500}
+/* main */
+main{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{height:52px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 24px;gap:16px}
+.crumb{color:var(--ink3)} .crumb b{color:var(--ink);font-weight:500}
+.top .sp{flex:1}
+.search{border:1px solid var(--line);border-radius:6px;padding:6px 10px;width:300px;color:var(--ink3);background:#fafbfc}
+.demo{font-size:11px;color:var(--warn);background:var(--warnbg);padding:3px 8px;border-radius:4px}
+.wrap{padding:20px 24px 40px}
+h1{font-size:18px;margin:0 0 4px;font-weight:700}
+.sub{color:var(--ink3);margin-bottom:16px}
+.head{display:flex;align-items:flex-end;gap:12px;margin-bottom:16px}
+.head .sp{flex:1}
+.btn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 12px;font:inherit;color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,1fr)} .g5{grid-template-columns:repeat(5,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:1fr 1fr} .g21{grid-template-columns:2fr 1fr} .g12{grid-template-columns:1fr 2fr}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.card>h3{margin:0;font-size:13px;font-weight:700;padding:12px 16px;border-bottom:1px solid var(--line2);display:flex;align-items:center;gap:8px}
+.card>h3 .sp{flex:1} .card>h3 small{font-weight:400;color:var(--ink3)}
+.card .bd{padding:14px 16px}
+.kpi{padding:14px 16px}
+.kpi .l{color:var(--ink3);font-size:12px}
+.kpi .v{font-size:26px;font-weight:700;margin:4px 0 2px;font-family:var(--mono)}
+.kpi .v small{font-size:13px;color:var(--ink3);font-weight:400}
+.kpi .d{font-size:11px;color:var(--ink3)}
+table{width:100%;border-collapse:collapse}
+th{font-weight:500;color:var(--ink3);text-align:left;font-size:12px;padding:8px 12px;background:#f8f9fb;border-bottom:1px solid var(--line)}
+td{padding:8px 12px;border-bottom:1px solid var(--line2);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;white-space:nowrap}
+.t-ok{background:var(--okbg);color:var(--ok)} .t-warn{background:var(--warnbg);color:var(--warn)} .t-bad{background:var(--badbg);color:var(--bad)} .t-info{background:var(--infobg);color:var(--info)} .t-gray{background:#eceff2;color:var(--ink2)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line2)}
+.f{border:1px solid var(--line);border-radius:6px;padding:5px 10px;color:var(--ink2);background:#fff}
+.f b{font-weight:500;color:var(--ink)}
+.kv{display:grid;grid-template-columns:96px 1fr;gap:8px 12px}
+.kv dt{color:var(--ink3)} .kv dd{margin:0}
+.tl{position:relative;padding-left:22px}
+.tl:before{content:"";position:absolute;left:6px;top:4px;bottom:4px;width:2px;background:var(--line)}
+.tl .it{position:relative;padding:0 0 14px}
+.tl .it:before{content:"";position:absolute;left:-20px;top:4px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--acc)}
+.tl .it.auto:before{background:var(--acc)}
+.tl .t{font-family:var(--mono);font-size:11px;color:var(--ink3)}
+.tl .x{font-weight:500}
+.tl .m{color:var(--ink3);font-size:12px}
+.chain{display:flex;align-items:stretch;gap:0;padding:6px 0}
+.chain .n{flex:1;border:1px solid var(--line);border-radius:8px;padding:10px;background:#fafbfc;position:relative}
+.chain .n.done{border-color:#9fcbb0;background:var(--okbg)}
+.chain .n.cur{border-color:var(--acc);background:var(--acc2)}
+.chain .a{width:24px;display:flex;align-items:center;justify-content:center;color:var(--ink3)}
+.chain .n b{display:block;font-size:12px} .chain .n span{font-size:11px;color:var(--ink3);font-family:var(--mono)}
+.tree div{padding:5px 8px;border-radius:4px;cursor:default;white-space:nowrap}
+.tree div.on{background:var(--acc2);color:var(--acc);font-weight:500}
+.tree .l2{padding-left:24px} .tree .l3{padding-left:40px}
+.hash{font-family:var(--mono);font-size:11px;color:var(--ink2);word-break:break-all}
+.drop{border:2px dashed var(--line);border-radius:8px;padding:28px;text-align:center;color:var(--ink3);background:#fafbfc}
+.verify{border:1px solid #9fcbb0;background:var(--okbg);border-radius:8px;padding:14px 16px}
+.verify b{color:var(--ok)}
+.form{border:1px solid var(--ink);background:#fff;padding:22px 26px}
+.form h2{text-align:center;font-size:17px;margin:0 0 4px;letter-spacing:2px}
+.form .fs{text-align:center;color:var(--ink2);margin-bottom:14px}
+.form table td,.form table th{border:1px solid #9aa4b0;padding:7px 10px}
+.form table th{background:#f1f3f5;color:var(--ink);font-weight:500}
+.sensor{display:flex;gap:14px;align-items:center}
+.sensor .big{font-family:var(--mono);font-size:22px;font-weight:700}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.d-ok{background:var(--ok)} .d-warn{background:var(--warn)} .d-bad{background:var(--bad)} .d-off{background:#a7b0ba}
+.mat td,.mat th{text-align:center} .mat td:first-child,.mat th:first-child{text-align:left}
+.ck{color:var(--ok);font-weight:700} .no{color:#c3cad2}
+.bar{height:8px;background:var(--line2);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--ink2)}
+.legend i{display:inline-block;width:14px;height:3px;margin-right:6px;vertical-align:middle}
+.view{display:none} .view.on{display:block}
+.feed div{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line2);align-items:center}
+.feed div:last-child{border-bottom:0}
+.feed .t{font-family:var(--mono);font-size:11px;color:var(--ink3);width:56px;flex:none}
+.note{font-size:12px;color:var(--ink3);margin-top:8px}
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand"><b>實驗室證物管理系統</b><span>刑事鑑識中心 · 畫面示意</span></div>
+  <nav id="nav"></nav>
+  <div class="user"><b>林佳穎</b>　鑑識官<br><span style="color:#6d8096">角色：鑑驗人員</span></div>
+</aside>
+<main>
+  <div class="top">
+    <div class="crumb" id="crumb"></div>
+    <div class="sp"></div>
+    <div class="search">搜尋案件編號、證物編號、RFID 標籤…</div>
+    <span class="demo">服務建議書畫面示意・資料均為虛擬</span>
+  </div>
+  <div class="wrap" id="app"></div>
+</main>
+
+<script>
+/* ---------- icons ---------- */
+const I=d=>`<i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg></i>`;
+const ic={
+ dash:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>',
+ case:'<path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3"/>',
+ detail:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/>',
+ rfid:'<path d="M5 12a7 7 0 0 1 14 0"/><path d="M8 12a4 4 0 0 1 8 0"/><circle cx="12" cy="12" r="1.5"/><path d="M12 14v6"/>',
+ file:'<path d="M3 6h6l2 2h10v11H3z"/>',
+ hash:'<path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/>',
+ flow:'<rect x="3" y="4" width="6" height="5"/><rect x="15" y="4" width="6" height="5"/><rect x="9" y="15" width="6" height="5"/><path d="M6 9v3h12V9M12 12v3"/>',
+ env:'<path d="M12 3v11"/><circle cx="12" cy="17" r="4"/><path d="M12 3a2 2 0 0 1 2 2v9"/>',
+ audit:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+ user:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="M17 11h5M19.5 8.5v5"/>',
+ dev:'<rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/><path d="M7 7h.01M7 17h.01"/>',
+ api:'<path d="M8 8 4 12l4 4M16 8l4 4-4 4M14 5l-4 14"/>'
+};
+const V=[
+ ['grp','作業'],
+ ['dashboard','總覽儀表板','dash'],
+ ['cases','案件管理','case'],
+ ['case','案件詳情與時序','detail'],
+ ['rfid','RFID 證物鏈','rfid'],
+ ['archive','鑑驗資料歸檔','file'],
+ ['proof','數位存證驗證','hash'],
+ ['flow','案件流程管制表','flow'],
+ ['grp','監控'],
+ ['env','環控監測','env'],
+ ['audit','操作稽核紀錄','audit'],
+ ['grp','系統管理'],
+ ['users','帳號與權限','user'],
+ ['devices','設備與備份','dev'],
+ ['api','外部系統介接','api']
+];
+
+/* ---------- sample data ---------- */
+const st={ '鑑驗中':'t-info','待鑑驗':'t-warn','已結案':'t-ok','報告審核':'t-gray','已發還':'t-gray','逾期':'t-bad'};
+const T=s=>`<span class="tag ${st[s]||'t-gray'}">${s}</span>`;
+const cases=[
+ ['116-0142','涉嫌竊取軍品案','臺北憲兵隊','116/03/02','8','數位鑑識','林佳穎','鑑驗中','—'],
+ ['116-0141','營區酒駕肇事案','桃園憲兵隊','116/03/01','3','生物跡證','陳柏翰','待鑑驗','—'],
+ ['116-0139','偽造公文書案','臺中憲兵隊','116/02/27','5','文書鑑定','黃怡君','報告審核','憲鑑字第1160139號'],
+ ['116-0137','毒品持有案','高雄憲兵隊','116/02/25','12','化學分析','張家豪','鑑驗中','—'],
+ ['116-0135','洩密案（電磁紀錄）','臺北憲兵隊','116/02/21','6','數位鑑識','林佳穎','逾期','—'],
+ ['116-0131','營舍竊盜案','花蓮憲兵隊','116/02/18','4','指紋鑑定','吳宗憲','已結案','憲鑑字第1160131號'],
+ ['116-0128','傷害案','新竹憲兵隊','116/02/14','2','生物跡證','陳柏翰','已結案','憲鑑字第1160128號'],
+ ['116-0126','車輛肇事逃逸案','臺南憲兵隊','116/02/11','7','痕跡鑑定','黃怡君','已發還','憲鑑字第1160126號'],
+ ['116-0122','網路詐欺案','臺北憲兵隊','116/02/06','9','數位鑑識','林佳穎','已結案','憲鑑字第1160122號'],
+ ['116-0119','槍彈遺失案','屏東憲兵隊','116/02/03','3','槍彈鑑定','張家豪','已結案','憲鑑字第1160119號']
+];
+const items=[
+ ['E-116-0142-01','E2801160 2000 0142 0001','筆記型電腦 1 台','證物庫房 A-03-2','鑑驗中'],
+ ['E-116-0142-02','E2801160 2000 0142 0002','隨身碟 32GB','數位鑑識室 櫃 2','鑑驗中'],
+ ['E-116-0142-03','E2801160 2000 0142 0003','行動電話 1 支','證物庫房 A-03-2','在庫'],
+ ['E-116-0142-04','E2801160 2000 0142 0004','外接硬碟 2TB','數位鑑識室 櫃 2','鑑驗中'],
+ ['E-116-0142-05','E2801160 2000 0142 0005','紙本資料 1 袋','證物庫房 A-03-3','在庫'],
+ ['E-116-0142-06','E2801160 2000 0142 0006','SD 記憶卡 64GB','證物庫房 A-03-2','在庫'],
+ ['E-116-0142-07','E2801160 2000 0142 0007','平板電腦 1 台','證物庫房 A-03-2','在庫'],
+ ['E-116-0142-08','E2801160 2000 0142 0008','光碟片 3 片','證物庫房 A-03-3','在庫']
+];
+const nm=s=>({'鑑驗中':'t-info','在庫':'t-ok'}[s]||'t-gray');
+
+/* ---------- views ---------- */
+const views={};
+
+views.dashboard=()=>`
+<div class="head"><div><h1>總覽儀表板</h1><div class="sub">116 年 3 月 3 日（二）09:42　更新</div></div><div class="sp"></div><button class="btn">匯出週報</button><button class="btn pri">＋ 新增收件</button></div>
+<div class="grid g5">
+ <div class="card kpi"><div class="l">進行中案件</div><div class="v">37</div><div class="d">本月新收 14 件</div></div>
+ <div class="card kpi"><div class="l">今日進場證物</div><div class="v">12 <small>件</small></div><div class="d">RFID 自動記錄 12 / 12</div></div>
+ <div class="card kpi"><div class="l">待鑑驗</div><div class="v">18</div><div class="d">平均等候 2.4 日</div></div>
+ <div class="card kpi"><div class="l">逾期警示</div><div class="v" style="color:var(--bad)">3</div><div class="d">超過鑑驗期限之案件</div></div>
+ <div class="card kpi"><div class="l">證物庫房環境</div><div class="v">22.4<small>°C</small>　47<small>%</small></div><div class="d"><span class="dot d-ok"></span>於設定範圍內</div></div>
+</div>
+<div class="grid g21" style="margin-top:16px">
+ <div class="card"><h3>近期案件<span class="sp"></span><small>依收件日排序</small></h3>
+  <table><tr><th>案件編號</th><th>案由</th><th>送鑑單位</th><th>鑑驗類別</th><th class="r">證物</th><th>承辦人</th><th>狀態</th></tr>
+  ${cases.slice(0,7).map(c=>`<tr><td class="mono">${c[0]}</td><td>${c[1]}</td><td>${c[2]}</td><td>${c[5]}</td><td class="r mono">${c[4]}</td><td>${c[6]}</td><td>${T(c[7])}</td></tr>`).join('')}</table></div>
+ <div class="card"><h3>證物進離場即時動態<span class="sp"></span><small>RFID 閘門</small></h3><div class="bd feed">
+  ${[['09:41','進場','E-116-0142-02','數位鑑識室'],['09:38','離場','E-116-0142-02','證物庫房'],['09:20','進場','E-116-0141-01','證物庫房'],['09:20','進場','E-116-0141-02','證物庫房'],['09:20','進場','E-116-0141-03','證物庫房'],['08:57','離場','E-116-0137-04','證物庫房'],['08:55','進場','E-116-0137-04','化學實驗室']].map(f=>`<div><span class="t">${f[0]}</span><span class="tag ${f[1]=='進場'?'t-ok':'t-info'}">${f[1]}</span><span class="mono">${f[2]}</span><span style="color:var(--ink3);margin-left:auto">${f[3]}</span></div>`).join('')}
+ </div></div>
+</div>
+<div class="grid g3" style="margin-top:16px">
+ <div class="card"><h3>鑑驗類別分布<span class="sp"></span><small>進行中</small></h3><div class="bd">
+  ${[['數位鑑識',14],['生物跡證',8],['化學分析',6],['文書鑑定',4],['指紋鑑定',3],['痕跡鑑定',2]].map(r=>`<div style="display:grid;grid-template-columns:72px 1fr 28px;gap:10px;align-items:center;margin-bottom:8px"><span>${r[0]}</span><div class="bar"><i style="width:${r[1]/14*100}%"></i></div><span class="mono" style="text-align:right">${r[1]}</span></div>`).join('')}
+ </div></div>
+ <div class="card"><h3>待辦事項</h3><div class="bd feed">
+  <div><span class="tag t-bad">逾期</span>116-0135 鑑驗報告逾期 2 日</div>
+  <div><span class="tag t-warn">待簽核</span>116-0139 鑑定書待主管核章</div>
+  <div><span class="tag t-warn">待歸檔</span>116-0131 映像檔 2 筆尚未歸檔</div>
+  <div><span class="tag t-info">待發還</span>116-0128 證物 2 件待發還</div>
+  <div><span class="tag t-gray">提醒</span>NAS 備援設備每週還原測試</div>
+ </div></div>
+ <div class="card"><h3>系統狀態</h3><div class="bd feed">
+  <div><span class="dot d-ok"></span>系統伺服器<span style="margin-left:auto" class="mono">CPU 18%</span></div>
+  <div><span class="dot d-ok"></span>NAS 主要儲存<span style="margin-left:auto" class="mono">61.2 / 87.3 TB</span></div>
+  <div><span class="dot d-ok"></span>NAS 備援儲存<span style="margin-left:auto" class="mono">同步 03:00 完成</span></div>
+  <div><span class="dot d-ok"></span>RFID 讀取器<span style="margin-left:auto" class="mono">4 / 4 線上</span></div>
+  <div><span class="dot d-warn"></span>溫濕度感測器<span style="margin-left:auto" class="mono">5 / 6 線上</span></div>
+ </div></div>
+</div>`;
+
+views.cases=()=>`
+<div class="head"><div><h1>案件管理</h1><div class="sub">案件及證物資料之新增、查詢與編號管理；所有異動均保留紀錄</div></div><div class="sp"></div><button class="btn">匯出清冊</button><button class="btn pri">＋ 新增案件</button></div>
+<div class="card">
+ <div class="filters"><span class="f">收件日 <b>116/02/01 – 116/03/03</b></span><span class="f">送鑑單位 <b>全部</b></span><span class="f">鑑驗類別 <b>全部</b></span><span class="f">狀態 <b>全部</b></span><span class="f">承辦人 <b>全部</b></span><span style="flex:1"></span><span style="color:var(--ink3);align-self:center">共 10 筆</span></div>
+ <table><tr><th>案件編號</th><th>案由</th><th>送鑑單位</th><th>收件日</th><th class="r">證物數</th><th>鑑驗類別</th><th>承辦人</th><th>狀態</th><th>鑑定書編號</th><th></th></tr>
+ ${cases.map(c=>`<tr><td class="mono">${c[0]}</td><td>${c[1]}</td><td>${c[2]}</td><td class="mono">${c[3]}</td><td class="r mono">${c[4]}</td><td>${c[5]}</td><td>${c[6]}</td><td>${T(c[7])}</td><td>${c[8]}</td><td style="color:var(--acc)">檢視</td></tr>`).join('')}</table>
+</div>
+<div class="grid g3" style="margin-top:16px">
+ <div class="card"><h3>編號規則</h3><div class="bd"><div class="kv"><dt>案件編號</dt><dd class="mono">年度-流水號（116-0142）</dd><dt>證物編號</dt><dd class="mono">E-案件編號-序號</dd><dt>RFID 標籤</dt><dd class="mono">EPC 96-bit，與證物編號一對一綁定</dd></div></div></div>
+ <div class="card"><h3>送鑑單位管理</h3><div class="bd">已建檔送鑑單位 23 個；可設定聯絡窗口、送鑑文號格式及發還方式。</div></div>
+ <div class="card"><h3>鑑定書編號管理</h3><div class="bd">鑑定書核章後系統自動配號（憲鑑字第 1160139 號），並回填至案件資料。</div></div>
+</div>`;
+
+views.case=()=>`
+<div class="head"><div><h1>116-0142　涉嫌竊取軍品案</h1><div class="sub">送鑑單位：臺北憲兵隊　｜　送鑑文號：北憲刑字第 1160000215 號　｜　收件：116/03/02 10:15</div></div><div class="sp"></div>${T('鑑驗中')}<button class="btn">列印流程管制表</button><button class="btn">打包案件資料</button><button class="btn pri">編輯</button></div>
+<div class="grid g21">
+ <div class="card"><h3>證物清單<span class="sp"></span><small>8 件・RFID 已綁定 8 件</small></h3>
+  <table><tr><th>證物編號</th><th>RFID 標籤（EPC）</th><th>品名</th><th>存放位置</th><th>狀態</th></tr>
+  ${items.map(i=>`<tr><td class="mono">${i[0]}</td><td class="mono" style="color:var(--ink2)">${i[1]}</td><td>${i[2]}</td><td>${i[3]}</td><td><span class="tag ${nm(i[4])}">${i[4]}</span></td></tr>`).join('')}</table></div>
+ <div class="card"><h3>案件資料</h3><div class="bd"><dl class="kv">
+  <dt>鑑驗類別</dt><dd>數位鑑識</dd><dt>承辦人</dt><dd>林佳穎</dd><dt>協辦人</dt><dd>陳柏翰</dd>
+  <dt>鑑驗期限</dt><dd class="mono">116/03/16（剩 13 日）</dd><dt>鑑定書編號</dt><dd style="color:var(--ink3)">核章後配號</dd>
+  <dt>關聯案件</dt><dd class="mono">116-0135</dd><dt>來源系統</dt><dd>數位證物案件收受管理系統</dd></dl></div></div>
+</div>
+<div class="grid g2" style="margin-top:16px">
+ <div class="card"><h3>作業時序<span class="sp"></span><small>● 系統自動記錄　○ 人工登錄</small></h3><div class="bd"><div class="tl">
+  ${[['116/03/03 09:41','auto','證物進場：數位鑑識室','E-116-0142-02　RFID 閘門 R-02'],['116/03/03 09:38','auto','證物離場：證物庫房','E-116-0142-02　RFID 閘門 R-01'],['116/03/02 16:20','','映像檔製作完成','E-116-0142-01　SHA-256 已計算並存證'],['116/03/02 14:05','auto','鑑驗作業開始','林佳穎　數位鑑識工作站 WS-01'],['116/03/02 10:40','auto','證物入庫：證物庫房 A-03','8 件　RFID 批次感應'],['116/03/02 10:22','','RFID 標籤綁定','8 件　操作人 陳柏翰'],['116/03/02 10:15','auto','案件收件','由數位證物案件收受管理系統匯入']].map(t=>`<div class="it ${t[1]}"><div class="t">${t[0]}</div><div class="x">${t[2]}</div><div class="m">${t[3]}</div></div>`).join('')}
+ </div></div></div>
+ <div class="card"><h3>異動紀錄<span class="sp"></span><small>不可刪除</small></h3>
+  <table><tr><th>時間</th><th>人員</th><th>欄位</th><th>異動前</th><th>異動後</th></tr>
+  <tr><td class="mono">03/02 15:02</td><td>林佳穎</td><td>協辦人</td><td>—</td><td>陳柏翰</td></tr>
+  <tr><td class="mono">03/02 11:30</td><td>黃怡君</td><td>鑑驗期限</td><td class="mono">116/03/12</td><td class="mono">116/03/16</td></tr>
+  <tr><td class="mono">03/02 10:51</td><td>陳柏翰</td><td>存放位置</td><td>收件區</td><td>證物庫房 A-03</td></tr>
+  <tr><td class="mono">03/02 10:18</td><td>陳柏翰</td><td>案由</td><td>竊盜案</td><td>涉嫌竊取軍品案</td></tr>
+  </table></div>
+</div>`;
+
+views.rfid=()=>`
+<div class="head"><div><h1>RFID 證物鏈</h1><div class="sub">證物進場、離場自動感應記錄，並與案件資料關聯，形成完整監管鏈</div></div><div class="sp"></div><button class="btn">匯出證物履歷</button><button class="btn pri">標籤綁定</button></div>
+<div class="grid g4">
+ ${[['R-01','證物庫房 出入口','線上','今日 41 筆'],['R-02','數位鑑識室','線上','今日 18 筆'],['R-03','化學實驗室','線上','今日 9 筆'],['R-04','收件櫃台','線上','今日 12 筆']].map(r=>`<div class="card kpi"><div class="l"><span class="dot d-ok"></span>${r[0]}　${r[1]}</div><div class="v" style="font-size:18px">${r[3]}</div><div class="d">讀取器狀態：${r[2]}　最後感應 09:41</div></div>`).join('')}
+</div>
+<div class="card" style="margin-top:16px"><h3>證物履歷：E-116-0142-02　隨身碟 32GB<span class="sp"></span><small class="mono">EPC E2801160 2000 0142 0002</small></h3><div class="bd">
+ <div class="chain">
+  <div class="n done"><b>收件登錄</b><span>03/02 10:15</span><br><span>陳柏翰</span></div><div class="a">→</div>
+  <div class="n done"><b>標籤綁定</b><span>03/02 10:22</span><br><span>R-04</span></div><div class="a">→</div>
+  <div class="n done"><b>入庫</b><span>03/02 10:40</span><br><span>庫房 A-03-2</span></div><div class="a">→</div>
+  <div class="n done"><b>提領鑑驗</b><span>03/03 09:38</span><br><span>林佳穎</span></div><div class="a">→</div>
+  <div class="n cur"><b>鑑驗中</b><span>03/03 09:41</span><br><span>數位鑑識室</span></div><div class="a">→</div>
+  <div class="n"><b>歸還入庫</b><span>—</span></div><div class="a">→</div>
+  <div class="n"><b>發還</b><span>—</span></div>
+ </div>
+ <div class="note">每一節點均由 RFID 感應或人員登錄產生，含時間、地點、經手人，紀錄寫入後不可修改。</div>
+</div></div>
+<div class="card" style="margin-top:16px"><h3>進離場紀錄<span class="sp"></span><small>今日 80 筆</small></h3>
+ <div class="filters"><span class="f">日期 <b>116/03/03</b></span><span class="f">讀取器 <b>全部</b></span><span class="f">方向 <b>全部</b></span><span class="f">案件 <b>全部</b></span></div>
+ <table><tr><th>時間</th><th>方向</th><th>證物編號</th><th>品名</th><th>案件</th><th>讀取器</th><th>經手人</th><th>核對</th></tr>
+ ${[['09:41:07','進場','E-116-0142-02','隨身碟 32GB','116-0142','R-02 數位鑑識室','林佳穎','一致'],['09:38:52','離場','E-116-0142-02','隨身碟 32GB','116-0142','R-01 證物庫房','林佳穎','一致'],['09:20:14','進場','E-116-0141-01','血跡棉棒 3 支','116-0141','R-01 證物庫房','陳柏翰','一致'],['09:20:14','進場','E-116-0141-02','衣物 1 件','116-0141','R-01 證物庫房','陳柏翰','一致'],['09:20:13','進場','E-116-0141-03','酒測單 1 張','116-0141','R-01 證物庫房','陳柏翰','一致'],['08:57:30','離場','E-116-0137-04','白色粉末 1 包','116-0137','R-01 證物庫房','張家豪','一致'],['08:55:02','進場','E-116-0137-04','白色粉末 1 包','116-0137','R-03 化學實驗室','張家豪','一致'],['08:31:45','離場','E-116-0135-03','硬碟 1TB','116-0135','R-01 證物庫房','—','未登錄提領']].map(r=>`<tr><td class="mono">${r[0]}</td><td><span class="tag ${r[1]=='進場'?'t-ok':'t-info'}">${r[1]}</span></td><td class="mono">${r[2]}</td><td>${r[3]}</td><td class="mono">${r[4]}</td><td>${r[5]}</td><td>${r[6]}</td><td><span class="tag ${r[7]=='一致'?'t-ok':'t-bad'}">${r[7]}</span></td></tr>`).join('')}
+ </table></div>`;
+
+views.archive=()=>`
+<div class="head"><div><h1>鑑驗資料歸檔</h1><div class="sub">鑑驗報告、映像檔與鑑驗過程螢幕錄影自動分類歸檔；歸檔時計算雜湊值並存證</div></div><div class="sp"></div><button class="btn">上傳檔案</button><button class="btn pri">打包案件資料</button></div>
+<div class="grid g12">
+ <div class="card"><h3>歸檔目錄</h3><div class="bd tree">
+  <div>▾ 116 年度</div>
+  <div class="l2 on">▾ 116-0142 涉嫌竊取軍品案</div>
+  <div class="l3">01 收件文件（2）</div>
+  <div class="l3">02 鑑驗映像檔（3）</div>
+  <div class="l3">03 鑑驗過程錄影（4）</div>
+  <div class="l3">04 鑑驗紀錄（2）</div>
+  <div class="l3">05 鑑驗報告（1）</div>
+  <div class="l2">▸ 116-0141 營區酒駕肇事案</div>
+  <div class="l2">▸ 116-0139 偽造公文書案</div>
+  <div class="l2">▸ 116-0137 毒品持有案</div>
+  <div class="l2">▸ 116-0135 洩密案（電磁紀錄）</div>
+  <div>▸ 115 年度</div>
+  <div class="note" style="white-space:normal;padding:8px">分類規則：依檔案類型與來源設備自動歸入；可於系統管理調整。</div>
+ </div></div>
+ <div class="card"><h3>116-0142　全部檔案<span class="sp"></span><small>12 個檔案・1.94 TB</small></h3>
+  <table><tr><th>檔名</th><th>類別</th><th>證物</th><th class="r">大小</th><th>SHA-256（前 16 碼）</th><th>歸檔時間</th><th>存證</th></tr>
+  ${[['E-116-0142-01.E01','映像檔','-01','476.9 GB','9f2c1a7be04d3c58','03/02 16:20'],['E-116-0142-04.E01','映像檔','-04','1.36 TB','c71e09d4a2b8f613','03/03 08:12'],['E-116-0142-02.dd','映像檔','-02','29.8 GB','04ab7e2c9d15f0e8','03/03 10:05'],['REC_WS01_20270302_1405.mp4','螢幕錄影','-01','3.2 GB','6e3d81f0c2a94b77','03/02 16:22'],['REC_WS01_20270303_0815.mp4','螢幕錄影','-04','4.7 GB','b5a02c69e81f3d40','03/03 09:30'],['REC_WS02_20270303_0950.mp4','螢幕錄影','-02','1.1 GB','2d9e7f15a06b84c3','03/03 10:40'],['REC_WS01_20270303_1022.mp4','螢幕錄影','-02','0.8 GB','f13c8b0e5d27a916','03/03 10:58'],['鑑驗紀錄表_01.pdf','鑑驗紀錄','-01','1.2 MB','8a47d2e0b9c13f65','03/02 16:30'],['鑑驗紀錄表_04.pdf','鑑驗紀錄','-04','0.9 MB','5c0e9a3f71d8b2e4','03/03 09:35'],['送鑑公文.pdf','收件文件','—','0.4 MB','e28f6b1d04a9c735','03/02 10:16'],['證物清單.pdf','收件文件','—','0.2 MB','3b71c5e9f0d2a864','03/02 10:16'],['鑑定書_草稿_v2.docx','鑑驗報告','—','0.3 MB','a9d4e2071c6f5b38','03/03 11:02']].map(f=>`<tr><td class="mono">${f[0]}</td><td><span class="tag t-gray">${f[1]}</span></td><td class="mono">${f[2]}</td><td class="r mono">${f[3]}</td><td class="hash">${f[4]}</td><td class="mono">${f[5]}</td><td><span class="tag t-ok">已存證</span></td></tr>`).join('')}
+  </table></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>案件資料打包<span class="sp"></span><small>最近一次：116/03/03 11:05</small></h3><div class="bd">
+ <div class="grid g4">
+  <div><div style="color:var(--ink3)">打包內容</div><div>案件資料、證物清單、作業時序、全部歸檔檔案</div></div>
+  <div><div style="color:var(--ink3)">封裝格式</div><div class="mono">ZIP + manifest.json（含逐檔 SHA-256）</div></div>
+  <div><div style="color:var(--ink3)">封包雜湊值</div><div class="hash">7c1e…d84a（SHA-256）</div></div>
+  <div><div style="color:var(--ink3)">儲存位置</div><div class="mono">NAS-01 /archive/116/116-0142/</div></div>
+ </div></div></div>`;
+
+views.proof=()=>`
+<div class="head"><div><h1>數位存證驗證</h1><div class="sub">數位資料上傳時計算雜湊值並加上數位簽章；日後可重新計算比對，驗證資料未遭竄改</div></div></div>
+<div class="grid g2">
+ <div class="card"><h3>驗證檔案</h3><div class="bd">
+  <div class="drop">將檔案拖曳至此，或　<span style="color:var(--acc)">選擇檔案</span><br><span style="font-size:12px">檔案於本機計算雜湊值，不另行上傳</span></div>
+  <div style="margin-top:14px" class="kv"><dt>檔名</dt><dd class="mono">E-116-0142-01.E01</dd><dt>大小</dt><dd class="mono">512,110,190,592 bytes</dd><dt>計算結果</dt><dd class="hash">SHA-256　9f2c1a7be04d3c5812e6f0a49b7d3e21c8a5f06d94b1e7230c6a8f5d1b29e4c7</dd></div>
+  <div class="verify" style="margin-top:14px"><b>✓ 驗證一致</b>　檔案雜湊值與 116/03/02 16:20 之存證紀錄相符，簽章有效。</div>
+ </div></div>
+ <div class="card"><h3>存證紀錄</h3><div class="bd"><dl class="kv">
+  <dt>存證編號</dt><dd class="mono">PRF-116-003187</dd>
+  <dt>案件／證物</dt><dd class="mono">116-0142 / E-116-0142-01</dd>
+  <dt>雜湊演算法</dt><dd class="mono">SHA-256</dd>
+  <dt>存證雜湊值</dt><dd class="hash">9f2c1a7be04d3c5812e6f0a49b7d3e21c8a5f06d94b1e7230c6a8f5d1b29e4c7</dd>
+  <dt>數位簽章</dt><dd class="mono">RSA-3072 / SHA-256</dd>
+  <dt>簽章憑證</dt><dd>系統簽章憑證（有效至 119/12/31）</dd>
+  <dt>存證時間</dt><dd class="mono">116/03/02 16:20:41</dd>
+  <dt>存證人員</dt><dd>林佳穎</dd>
+ </dl></div></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>驗證歷程<span class="sp"></span><small>E-116-0142-01.E01</small></h3>
+ <table><tr><th>驗證時間</th><th>驗證人員</th><th>用途</th><th>計算雜湊值（前 16 碼）</th><th>結果</th></tr>
+ <tr><td class="mono">116/03/03 11:20</td><td>林佳穎</td><td>製作鑑定書前複核</td><td class="hash">9f2c1a7be04d3c58</td><td><span class="tag t-ok">一致</span></td></tr>
+ <tr><td class="mono">116/03/03 08:10</td><td>林佳穎</td><td>鑑驗作業開始前</td><td class="hash">9f2c1a7be04d3c58</td><td><span class="tag t-ok">一致</span></td></tr>
+ <tr><td class="mono">116/03/02 16:20</td><td>林佳穎</td><td>初次存證</td><td class="hash">9f2c1a7be04d3c58</td><td><span class="tag t-info">建立</span></td></tr>
+ </table></div>`;
+
+views.flow=()=>`
+<div class="head"><div><h1>案件流程管制表</h1><div class="sub">由作業時序自動彙整產製；可匯出 PDF 或列印</div></div><div class="sp"></div><span class="f">案件 <b>116-0142</b></span><button class="btn">匯出 PDF</button><button class="btn pri">列印</button></div>
+<div class="form">
+ <h2>證物鑑驗案件流程管制表</h2>
+ <div class="fs">案件編號：116-0142　　案由：涉嫌竊取軍品案　　送鑑單位：臺北憲兵隊　　產製時間：116/03/03 11:25</div>
+ <table>
+  <tr><th style="width:44px">項次</th><th>作業階段</th><th>開始時間</th><th>完成時間</th><th>作業地點</th><th>執行人員</th><th>證物</th><th>紀錄來源</th><th style="width:90px">核章</th></tr>
+  ${[['1','案件收件','116/03/02 10:15','116/03/02 10:18','收件櫃台','陳柏翰','8 件','系統匯入'],['2','RFID 標籤綁定','116/03/02 10:22','116/03/02 10:31','收件櫃台','陳柏翰','8 件','人工登錄'],['3','證物入庫','116/03/02 10:40','116/03/02 10:40','證物庫房 A-03','陳柏翰','8 件','RFID 感應'],['4','映像檔製作','116/03/02 14:05','116/03/02 16:20','數位鑑識室','林佳穎','-01','系統記錄'],['5','映像檔製作','116/03/03 08:12','116/03/03 09:30','數位鑑識室','林佳穎','-04','系統記錄'],['6','證物提領','116/03/03 09:38','116/03/03 09:41','庫房→鑑識室','林佳穎','-02','RFID 感應'],['7','鑑驗分析','116/03/03 09:50','—','數位鑑識室','林佳穎','-01、-02、-04','進行中'],['8','鑑定書製作','—','—','—','—','—','—'],['9','證物發還','—','—','—','—','—','—']].map(r=>`<tr>${r.map((c,i)=>`<td${i==2||i==3?' class="mono"':''}>${c}</td>`).join('')}<td></td></tr>`).join('')}
+ </table>
+ <div style="display:flex;gap:40px;margin-top:22px"><span>承辦人：＿＿＿＿＿＿</span><span>複核：＿＿＿＿＿＿</span><span>主管：＿＿＿＿＿＿</span></div>
+</div>`;
+
+/* environment chart */
+function series(base,amp,seed,n){let a=[],v=base;for(let i=0;i<n;i++){v=base+amp*Math.sin((i+seed)/3.8)+((Math.sin(i*12.9898+seed)*43758.5453)%1)*amp*.35;a.push(+v.toFixed(1))}return a}
+function chart(){
+ const W=760,H=240,p={l:44,r:44,t:16,b:28},n=48;
+ const t=series(22.3,.7,2,n),h=series(47,3.5,7,n);
+ const x=i=>p.l+i*(W-p.l-p.r)/(n-1);
+ const yt=v=>p.t+(26-v)/(26-18)*(H-p.t-p.b), yh=v=>p.t+(70-v)/(70-30)*(H-p.t-p.b);
+ let g='';
+ for(let k=18;k<=26;k+=2){g+=`<line x1="${p.l}" x2="${W-p.r}" y1="${yt(k)}" y2="${yt(k)}" stroke="#eef1f4"/><text x="${p.l-8}" y="${yt(k)+4}" text-anchor="end" font-size="10" fill="#7d8896" font-family="JetBrains Mono, monospace">${k}°</text><text x="${W-p.r+8}" y="${yt(k)+4}" font-size="10" fill="#7d8896" font-family="JetBrains Mono, monospace">${30+(k-18)*5}%</text>`}
+ for(let i=0;i<n;i+=8){g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="10" fill="#7d8896" font-family="JetBrains Mono, monospace">${String((10+(i/2|0))%24).padStart(2,'0')}:00</text>`}
+ const band=`<rect x="${p.l}" y="${yt(25)}" width="${W-p.l-p.r}" height="${yt(19)-yt(25)}" fill="#1f6f8b" opacity=".05"/>`;
+ const pl=(a,f,c)=>`<polyline fill="none" stroke="${c}" stroke-width="1.8" points="${a.map((v,i)=>x(i)+','+f(v)).join(' ')}"/>`;
+ return `<svg viewBox="0 0 ${W} ${H}" width="100%">${band}${g}${pl(h,yh,'#7aa7c7')}${pl(t,yt,'#c2551f')}</svg>`;
+}
+views.env=()=>`
+<div class="head"><div><h1>環控監測</h1><div class="sub">介接實驗室溫濕度感測設備，自動記錄並與案件作業時序整合</div></div><div class="sp"></div><button class="btn">警示門檻設定</button><button class="btn pri">匯出紀錄</button></div>
+<div class="grid g3">
+ ${[['證物庫房 A','22.4','47','ok'],['證物庫房 B','21.9','45','ok'],['數位鑑識室','23.1','42','ok'],['生物跡證實驗室','20.8','51','ok'],['化學實驗室','24.6','58','warn'],['收件區','—','—','off']].map(s=>`<div class="card kpi"><div class="l"><span class="dot d-${s[3]}"></span>${s[0]}</div><div class="sensor"><span class="big">${s[1]}<small style="font-size:12px;color:var(--ink3)">°C</small></span><span class="big" style="color:#4f7fa3">${s[2]}<small style="font-size:12px;color:var(--ink3)">%RH</small></span></div><div class="d">${s[3]=='off'?'感測器離線　最後回報 08:12':s[3]=='warn'?'濕度接近上限（60%）':'每 5 分鐘回報'}</div></div>`).join('')}
+</div>
+<div class="card" style="margin-top:16px"><h3>證物庫房 A　近 24 小時<span class="sp"></span><span class="legend"><span><i style="background:#c2551f"></i>溫度（左軸）</span><span><i style="background:#7aa7c7"></i>相對濕度（右軸）</span><span><i style="background:#1f6f8b;opacity:.2;height:8px"></i>溫度允許範圍 19–25°C</span></span></h3><div class="bd">${chart()}</div></div>
+<div class="grid g2" style="margin-top:16px">
+ <div class="card"><h3>環控警示紀錄</h3>
+  <table><tr><th>時間</th><th>位置</th><th>事件</th><th>數值</th><th>處理</th></tr>
+  <tr><td class="mono">03/03 08:12</td><td>收件區</td><td>感測器離線</td><td class="mono">—</td><td><span class="tag t-warn">已通報維修</span></td></tr>
+  <tr><td class="mono">03/02 14:40</td><td>化學實驗室</td><td>濕度超過上限</td><td class="mono">61 %RH</td><td><span class="tag t-ok">已恢復</span></td></tr>
+  <tr><td class="mono">02/27 02:15</td><td>證物庫房 B</td><td>溫度低於下限</td><td class="mono">18.6 °C</td><td><span class="tag t-ok">已恢復</span></td></tr>
+  </table></div>
+ <div class="card"><h3>與案件時序整合</h3><div class="bd">
+  <div class="tl">
+   <div class="it auto"><div class="t">116/03/03 09:41</div><div class="x">E-116-0142-02 進場數位鑑識室</div><div class="m">當時環境：23.1°C／42%RH（範圍內）</div></div>
+   <div class="it auto"><div class="t">116/03/02 10:40</div><div class="x">116-0142 證物 8 件入庫 A-03</div><div class="m">當時環境：22.2°C／46%RH（範圍內）</div></div>
+  </div>
+  <div class="note">案件作業時序自動附帶當下環控數值，作為證物保存條件的佐證。</div></div></div>
+</div>`;
+
+views.audit=()=>`
+<div class="head"><div><h1>操作稽核紀錄</h1><div class="sub">記錄登入、查詢、調閱、列印、異動及權限變更；紀錄以雜湊串鏈保護，防止竄改</div></div><div class="sp"></div><button class="btn">完整性檢查</button><button class="btn pri">匯出稽核報表</button></div>
+<div class="grid g4">
+ <div class="card kpi"><div class="l">今日操作紀錄</div><div class="v">1,284</div><div class="d">登入 46・調閱 213・列印 18</div></div>
+ <div class="card kpi"><div class="l">登入失敗</div><div class="v" style="color:var(--warn)">4</div><div class="d">鎖定帳號 0</div></div>
+ <div class="card kpi"><div class="l">權限變更</div><div class="v">1</div><div class="d">需系統管理者核可</div></div>
+ <div class="card kpi"><div class="l">紀錄完整性</div><div class="v" style="color:var(--ok);font-size:20px">✓ 串鏈完整</div><div class="d">最後檢查 116/03/03 06:00</div></div>
+</div>
+<div class="card" style="margin-top:16px">
+ <div class="filters"><span class="f">期間 <b>116/03/03</b></span><span class="f">帳號 <b>全部</b></span><span class="f">動作 <b>全部</b></span><span class="f">對象 <b>全部</b></span><span class="f">結果 <b>全部</b></span></div>
+ <table><tr><th>時間</th><th>帳號</th><th>姓名</th><th>動作</th><th>對象</th><th>來源 IP</th><th>結果</th><th>紀錄雜湊</th></tr>
+ ${[['11:25:03','ffo1023','林佳穎','列印','流程管制表 116-0142','10.20.3.41','成功'],['11:20:47','ffo1023','林佳穎','驗證','存證 PRF-116-003187','10.20.3.41','成功'],['11:05:12','ffo1023','林佳穎','打包','案件資料 116-0142','10.20.3.41','成功'],['10:58:30','sys0002','系統','歸檔','REC_WS01_20270303_1022.mp4','—','成功'],['10:31:09','ffo1031','黃怡君','調閱','鑑定書 116-0139','10.20.3.44','成功'],['10:12:55','adm0001','王志明','權限變更','帳號 ffo1045 新增角色「鑑驗人員」','10.20.1.10','成功'],['09:52:18','ffo1045','許文豪','登入','—','10.20.3.52','失敗（密碼錯誤）'],['09:38:52','ffo1023','林佳穎','提領','證物 E-116-0142-02','10.20.3.41','成功'],['08:31:45','—','—','異常','E-116-0135-03 未登錄提領即離場','R-01','警示']].map(r=>`<tr><td class="mono">${r[0]}</td><td class="mono">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td class="mono">${r[5]}</td><td><span class="tag ${r[6]=='成功'?'t-ok':r[6]=='警示'?'t-bad':'t-warn'}">${r[6]}</span></td><td class="hash">${(Math.abs(Math.sin(r[0].length*r[4].length+r[0].charCodeAt(7))*1e16)).toString(16).slice(0,10)}…</td></tr>`).join('')}
+ </table></div>`;
+
+views.users=()=>`
+<div class="head"><div><h1>帳號與權限</h1><div class="sub">角色權限控管、最小權限原則；帳號新增、停用與權限異動均記入稽核紀錄</div></div><div class="sp"></div><button class="btn">密碼政策</button><button class="btn pri">＋ 新增帳號</button></div>
+<div class="grid g2">
+ <div class="card"><h3>帳號清單<span class="sp"></span><small>共 14 個帳號</small></h3>
+  <table><tr><th>帳號</th><th>姓名</th><th>角色</th><th>最後登入</th><th>狀態</th></tr>
+  ${[['adm0001','王志明','系統管理者','03/03 10:12','啟用'],['ffo1031','黃怡君','鑑識主管','03/03 10:30','啟用'],['ffo1023','林佳穎','鑑驗人員','03/03 08:02','啟用'],['ffo1027','陳柏翰','證物管理員','03/03 07:55','啟用'],['ffo1029','張家豪','鑑驗人員','03/03 08:40','啟用'],['ffo1033','吳宗憲','鑑驗人員','03/02 17:10','啟用'],['ffo1045','許文豪','鑑驗人員','—','待首次登入'],['aud0001','李美玲','稽核人員','03/01 09:00','啟用'],['ffo1012','周建宏','鑑驗人員','115/02/11','停用（逾 365 日未登入）']].map(u=>`<tr><td class="mono">${u[0]}</td><td>${u[1]}</td><td>${u[2]}</td><td class="mono">${u[3]}</td><td><span class="tag ${u[4]=='啟用'?'t-ok':u[4].startsWith('停用')?'t-gray':'t-warn'}">${u[4]}</span></td></tr>`).join('')}
+  </table></div>
+ <div class="card"><h3>角色權限矩陣</h3>
+  <table class="mat"><tr><th>功能</th><th>系統管理者</th><th>鑑識主管</th><th>鑑驗人員</th><th>證物管理員</th><th>稽核人員</th></tr>
+  ${[['案件新增／修改',0,1,1,1,0],['證物提領與歸還',0,1,1,1,0],['鑑驗資料上傳歸檔',0,1,1,0,0],['鑑定書核章',0,1,0,0,0],['跨案件查詢',0,1,0,0,1],['流程管制表列印',0,1,1,1,1],['環控門檻設定',1,1,0,0,0],['帳號與權限管理',1,0,0,0,0],['稽核紀錄查詢',0,0,0,0,1],['系統與設備設定',1,0,0,0,0]].map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td>${v?'<span class="ck">●</span>':'<span class="no">—</span>'}</td>`).join('')}</tr>`).join('')}
+  </table>
+  <div class="bd" style="border-top:1px solid var(--line2)"><div class="kv"><dt>一般帳號密碼</dt><dd>至少 8 碼，含大小寫英文、數字、符號中 3 種</dd><dt>特權帳號密碼</dt><dd>至少 12 碼；定期更換</dd><dt>帳號鎖定</dt><dd>連續 5 次失敗鎖定 15 分鐘；365 日未登入自動停用</dd></div></div>
+ </div>
+</div>`;
+
+views.devices=()=>`
+<div class="head"><div><h1>設備與備份</h1><div class="sub">伺服器、NAS 主備儲存、操作平台、RFID 讀取器與感測器之狀態管理，以及備份還原排程</div></div><div class="sp"></div><button class="btn pri">立即備份</button></div>
+<div class="grid g3">
+ <div class="card"><h3>系統伺服器　SRV-01</h3><div class="bd"><dl class="kv"><dt>狀態</dt><dd><span class="dot d-ok"></span>正常運作 46 日</dd><dt>CPU</dt><dd><div class="bar"><i style="width:18%"></i></div></dd><dt>記憶體</dt><dd><div class="bar"><i style="width:52%"></i></div></dd><dt>系統碟</dt><dd class="mono">RAID 1・NVMe 960GB×2</dd><dt>作業系統</dt><dd>Windows Server 2025</dd></dl></div></div>
+ <div class="card"><h3>NAS-01　主要儲存</h3><div class="bd"><dl class="kv"><dt>狀態</dt><dd><span class="dot d-ok"></span>正常</dd><dt>容量</dt><dd><div class="bar"><i style="width:70%"></i></div><span class="mono" style="font-size:11px">61.2 / 87.3 TB（RAID 6）</span></dd><dt>硬碟</dt><dd class="mono">16TB × 8　全部正常</dd><dt>溫度</dt><dd class="mono">38°C</dd></dl></div></div>
+ <div class="card"><h3>NAS-02　備援儲存</h3><div class="bd"><dl class="kv"><dt>狀態</dt><dd><span class="dot d-ok"></span>正常</dd><dt>容量</dt><dd><div class="bar"><i style="width:69%"></i></div><span class="mono" style="font-size:11px">60.8 / 87.3 TB（RAID 6）</span></dd><dt>硬碟</dt><dd class="mono">16TB × 8　全部正常</dd><dt>最後同步</dt><dd class="mono">116/03/03 03:00</dd></dl></div></div>
+</div>
+<div class="grid g2" style="margin-top:16px">
+ <div class="card"><h3>備份排程與紀錄</h3>
+  <table><tr><th>工作</th><th>排程</th><th>最後執行</th><th>結果</th></tr>
+  <tr><td>資料庫完整備份</td><td>每日 02:00</td><td class="mono">03/03 02:00</td><td><span class="tag t-ok">成功</span></td></tr>
+  <tr><td>歸檔檔案增量同步 NAS-01→NAS-02</td><td>每日 03:00</td><td class="mono">03/03 03:00</td><td><span class="tag t-ok">成功</span></td></tr>
+  <tr><td>系統組態備份</td><td>每週日 01:00</td><td class="mono">03/01 01:00</td><td><span class="tag t-ok">成功</span></td></tr>
+  <tr><td>還原測試（抽樣 20 檔）</td><td>每週一 09:00</td><td class="mono">03/02 09:00</td><td><span class="tag t-ok">20 / 20 雜湊一致</span></td></tr>
+  </table></div>
+ <div class="card"><h3>週邊設備</h3>
+  <table><tr><th>設備</th><th>位置</th><th>狀態</th><th>最後回報</th></tr>
+  <tr><td>操作平台 WS-01</td><td>數位鑑識室</td><td><span class="dot d-ok"></span>線上</td><td class="mono">09:41</td></tr>
+  <tr><td>操作平台 WS-02</td><td>數位鑑識室</td><td><span class="dot d-ok"></span>線上</td><td class="mono">10:58</td></tr>
+  <tr><td>RFID 讀取器 R-01～R-04</td><td>庫房、實驗室、收件</td><td><span class="dot d-ok"></span>4 / 4</td><td class="mono">09:41</td></tr>
+  <tr><td>溫濕度感測器 ×6</td><td>各實驗室</td><td><span class="dot d-warn"></span>5 / 6</td><td class="mono">09:40</td></tr>
+  <tr><td>內部防火牆 FW-IN</td><td>機房</td><td><span class="dot d-ok"></span>正常</td><td class="mono">09:40</td></tr>
+  <tr><td>外部防火牆 FW-EX</td><td>機房</td><td><span class="dot d-ok"></span>正常</td><td class="mono">09:40</td></tr>
+  </table></div>
+</div>`;
+
+views.api=()=>`
+<div class="head"><div><h1>外部系統介接</h1><div class="sub">與外部系統交換案件及證物資料；介接規格以 API 文件提供，便於後續模組擴充</div></div><div class="sp"></div><button class="btn">下載 API 規格</button></div>
+<div class="grid g3">
+ <div class="card"><h3><span class="dot d-ok"></span>數位證物案件收受管理系統</h3><div class="bd"><dl class="kv"><dt>方向</dt><dd>匯入案件與證物資料</dd><dt>方式</dt><dd class="mono">REST API／TLS 1.2+</dd><dt>頻率</dt><dd>即時</dd><dt>今日筆數</dt><dd class="mono">3 件案件・14 件證物</dd></dl></div></div>
+ <div class="card"><h3><span class="dot d-ok"></span>環控感測設備</h3><div class="bd"><dl class="kv"><dt>方向</dt><dd>接收溫濕度資料</dd><dt>方式</dt><dd class="mono">Modbus TCP／MQTT</dd><dt>頻率</dt><dd>每 5 分鐘</dd><dt>今日筆數</dt><dd class="mono">1,382</dd></dl></div></div>
+ <div class="card"><h3><span class="dot d-ok"></span>RFID 讀取設備</h3><div class="bd"><dl class="kv"><dt>方向</dt><dd>接收感應事件</dd><dt>方式</dt><dd class="mono">LLRP</dd><dt>頻率</dt><dd>事件觸發</dd><dt>今日筆數</dt><dd class="mono">80</dd></dl></div></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>介接紀錄</h3>
+ <table><tr><th>時間</th><th>介接對象</th><th>動作</th><th>內容</th><th class="r">筆數</th><th>結果</th></tr>
+ <tr><td class="mono">03/03 09:20:02</td><td>數位證物案件收受管理系統</td><td>匯入</td><td>案件 116-0141</td><td class="r mono">4</td><td><span class="tag t-ok">成功</span></td></tr>
+ <tr><td class="mono">03/02 10:15:11</td><td>數位證物案件收受管理系統</td><td>匯入</td><td>案件 116-0142</td><td class="r mono">9</td><td><span class="tag t-ok">成功</span></td></tr>
+ <tr><td class="mono">03/02 10:14:58</td><td>數位證物案件收受管理系統</td><td>驗證</td><td>簽章與欄位格式檢核</td><td class="r mono">9</td><td><span class="tag t-ok">通過</span></td></tr>
+ <tr><td class="mono">03/01 16:40:23</td><td>數位證物案件收受管理系統</td><td>回傳</td><td>鑑定書編號 116-0131</td><td class="r mono">1</td><td><span class="tag t-ok">成功</span></td></tr>
+ <tr><td class="mono">03/01 16:40:20</td><td>數位證物案件收受管理系統</td><td>回傳</td><td>鑑定書編號 116-0128</td><td class="r mono">1</td><td><span class="tag t-warn">重試 1 次後成功</span></td></tr>
+ </table></div>
+<div class="card" style="margin-top:16px"><h3>API 端點（節錄）</h3>
+ <table><tr><th>方法</th><th>端點</th><th>說明</th></tr>
+ <tr><td class="mono">POST</td><td class="mono">/api/v1/cases</td><td>建立案件（含證物清單）</td></tr>
+ <tr><td class="mono">GET</td><td class="mono">/api/v1/cases/{caseNo}</td><td>查詢案件狀態與鑑定書編號</td></tr>
+ <tr><td class="mono">GET</td><td class="mono">/api/v1/evidence/{evidenceNo}/chain</td><td>查詢證物監管鏈</td></tr>
+ <tr><td class="mono">POST</td><td class="mono">/api/v1/proofs/verify</td><td>雜湊值與簽章驗證</td></tr>
+ </table></div>`;
+
+/* ---------- router ---------- */
+const nav=document.getElementById('nav');
+nav.innerHTML=V.map(v=>v[0]=='grp'?`<div class="grp">${v[1]}</div>`:`<a href="#${v[0]}" data-v="${v[0]}">${I(ic[v[2]])}${v[1]}</a>`).join('');
+function go(){
+ const k=(location.hash||'#dashboard').slice(1); const v=V.find(x=>x[0]==k)||V[1];
+ document.getElementById('app').innerHTML=views[v[0]]();
+ document.getElementById('crumb').innerHTML=`實驗室證物管理系統 ／ <b>${v[1]}</b>`;
+ nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.v==v[0]));
+ window.scrollTo(0,0);
+}
+addEventListener('hashchange',go); go();
+</script>
+</body>
+</html>
